@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Safety Leader — คู่มือบุคคลต้นแบบ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800;900&family=Kanit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --amber: #F59E0B;
+  --amber-dark: #D97706;
+  --amber-light: #FEF3C7;
+  --amber-pale: #FFFBEB;
+  --green: #059669;
+  --green-light: #D1FAE5;
+  --red: #DC2626;
+  --red-light: #FEE2E2;
+  --blue: #1D4ED8;
+  --blue-light: #DBEAFE;
+  --ink: #111827;
+  --ink2: #374151;
+  --muted: #6B7280;
+  --line: #E5E7EB;
+  --bg: #FAFAF8;
+  --white: #FFFFFF;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans Thai', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+}
+
+/* ──── HERO ──── */
+.hero {
+  background: var(--ink);
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 90% 50%, rgba(245,158,11,0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 80% at 10% 80%, rgba(5,150,105,0.12) 0%, transparent 55%);
+}
+.hero-inner {
+  max-width: 860px; margin: 0 auto;
+  padding: 56px 28px 48px;
+  position: relative; z-index: 1;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.3);
+  color: var(--amber); padding: 6px 16px; border-radius: 100px;
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero-title {
+  font-family: 'Kanit', sans-serif;
+  font-size: clamp(36px, 7vw, 64px);
+  font-weight: 900; line-height: 1.05; color: #FFFFFF;
+  margin-bottom: 6px;
+}
+.hero-title span { color: var(--amber); }
+.hero-subtitle {
+  font-size: clamp(15px, 2.5vw, 18px); color: rgba(255,255,255,0.55);
+  margin-bottom: 32px; max-width: 480px;
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 20px;
+}
+.meta-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px; padding: 10px 16px;
+  font-size: 13px; color: rgba(255,255,255,0.7);
+}
+.meta-pill strong { color: white; }
+
+/* ──── WHAT IS ──── */
+.section-wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+
+.what-is {
+  background: var(--amber-light);
+  border-bottom: 3px solid var(--amber);
+  padding: 32px 28px;
+}
+.what-is-inner {
+  max-width: 860px; margin: 0 auto;
+  display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start;
+}
+.crown-big { font-size: 72px; line-height: 1; }
+.what-is-text h2 {
+  font-family: 'Kanit', sans-serif;
+  font-size: 22px; font-weight: 800; color: var(--amber-dark);
+  margin-bottom: 8px;
+}
+.what-is-text p { font-size: 15px; color: var(--ink2); line-height: 1.7; }
+.what-is-highlight {
+  display: inline-block;
+  background: var(--amber); color: white;
+  font-weight: 700; padding: 2px 8px; border-radius: 4px;
+  margin: 0 2px;
+}
+
+/* ──── SECTION HEADER ──── */
+.sec-header {
+  padding: 48px 0 24px;
+}
+.sec-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 6px;
+}
+.sec-title {
+  font-family: 'Kanit', sans-serif;
+  font-size: clamp(24px, 4vw, 32px); font-weight: 800; color: var(--ink);
+  line-height: 1.15;
+}
+.sec-title span { color: var(--amber-dark); }
+.sec-rule { height: 3px; width: 48px; background: var(--amber); margin-top: 12px; border-radius: 2px; }
+
+/* ──── DUTY CARDS ──── */
+.duties-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding-bottom: 56px;
+}
+
+.duty-card {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1.5px solid var(--line);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  position: relative;
+}
+.duty-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.10);
+  border-color: transparent;
+}
+.duty-card.open { border-color: transparent; }
+
+.duty-top {
+  padding: 22px 22px 18px;
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.duty-num {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Kanit', sans-serif; font-size: 20px; font-weight: 900;
+  color: white; flex-shrink: 0;
+}
+.duty-head { flex: 1; }
+.duty-title {
+  font-family: 'Kanit', sans-serif;
+  font-size: 16px; font-weight: 700; line-height: 1.3;
+  color: var(--ink); margin-bottom: 4px;
+}
+.duty-tagline {
+  font-size: 12px; color: var(--muted); line-height: 1.5;
+}
+.duty-emoji {
+  font-size: 32px; flex-shrink: 0; margin-top: 2px;
+}
+.expand-arrow {
+  position: absolute; top: 20px; right: 18px;
+  font-size: 18px; color: var(--muted);
+  transition: transform 0.3s;
+}
+.duty-card.open .expand-arrow { transform: rotate(180deg); }
+
+/* Color themes */
+.c1 .duty-num { background: linear-gradient(135deg,#F59E0B,#D97706); }
+.c1:hover, .c1.open { box-shadow: 0 12px 32px rgba(245,158,11,0.2); border-color: rgba(245,158,11,0.3)!important; }
+.c2 .duty-num { background: linear-gradient(135deg,#EF4444,#DC2626); }
+.c2:hover, .c2.open { box-shadow: 0 12px 32px rgba(239,68,68,0.2); border-color: rgba(239,68,68,0.3)!important; }
+.c3 .duty-num { background: linear-gradient(135deg,#3B82F6,#1D4ED8); }
+.c3:hover, .c3.open { box-shadow: 0 12px 32px rgba(59,130,246,0.2); border-color: rgba(59,130,246,0.3)!important; }
+.c4 .duty-num { background: linear-gradient(135deg,#8B5CF6,#7C3AED); }
+.c4:hover, .c4.open { box-shadow: 0 12px 32px rgba(139,92,246,0.2); border-color: rgba(139,92,246,0.3)!important; }
+.c5 .duty-num { background: linear-gradient(135deg,#10B981,#059669); }
+.c5:hover, .c5.open { box-shadow: 0 12px 32px rgba(16,185,129,0.2); border-color: rgba(16,185,129,0.3)!important; }
+.c6 .duty-num { background: linear-gradient(135deg,#F97316,#EA580C); }
+.c6:hover, .c6.open { box-shadow: 0 12px 32px rgba(249,115,22,0.2); border-color: rgba(249,115,22,0.3)!important; }
+.c7 .duty-num { background: linear-gradient(135deg,#06B6D4,#0891B2); }
+.c7:hover, .c7.open { box-shadow: 0 12px 32px rgba(6,182,212,0.2); border-color: rgba(6,182,212,0.3)!important; }
+.c8 .duty-num { background: linear-gradient(135deg,#84CC16,#65A30D); }
+.c8:hover, .c8.open { box-shadow: 0 12px 32px rgba(132,204,22,0.2); border-color: rgba(132,204,22,0.3)!important; }
+
+/* Expandable detail */
+.duty-detail {
+  display: none;
+  padding: 0 22px 22px;
+  border-top: 1px dashed var(--line);
+  margin: 0 22px;
+  padding-top: 16px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:translateY(0)} }
+.duty-card.open .duty-detail { display: block; }
+
+.do-list, .dont-list { list-style: none; margin-bottom: 12px; }
+.do-list li, .dont-list li {
+  font-size: 13px; line-height: 1.6;
+  padding: 6px 0 6px 24px; position: relative;
+  border-bottom: 1px dashed rgba(0,0,0,0.05);
+  color: var(--ink2);
+}
+.do-list li:last-child, .dont-list li:last-child { border-bottom: none; }
+.do-list li::before {
+  content: '✓'; position: absolute; left: 0;
+  color: var(--green); font-weight: 900; font-size: 13px;
+}
+.dont-list li::before {
+  content: '✕'; position: absolute; left: 0;
+  color: var(--red); font-weight: 900; font-size: 13px;
+}
+.detail-section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; margin-bottom: 6px; margin-top: 10px;
+}
+.detail-section-label.green { color: var(--green); }
+.detail-section-label.red { color: var(--red); }
+
+.scenario-box {
+  background: #F9FAFB; border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px 14px;
+  margin-top: 12px;
+}
+.scenario-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  color: var(--muted); text-transform: uppercase; margin-bottom:6px;
+}
+.scenario-text { font-size: 13px; color: var(--ink2); line-height: 1.7; }
+.scenario-text strong { color: var(--ink); }
+
+/* ──── DAILY CHECKLIST ──── */
+.checklist-section {
+  background: var(--ink);
+  padding: 48px 28px;
+  margin-bottom: 0;
+}
+.checklist-inner { max-width: 860px; margin: 0 auto; }
+.checklist-title {
+  font-family: 'Kanit', sans-serif;
+  font-size: 26px; font-weight: 800; color: white; margin-bottom: 4px;
+}
+.checklist-sub { font-size: 14px; color: rgba(255,255,255,0.45); margin-bottom: 28px; }
+
+.checklist-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+
+.check-item {
+  background: rgba(255,255,255,0.05);
+  border: 1.5px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 18px 16px;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: flex-start; gap: 12px;
+  user-select: none;
+}
+.check-item:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.15); }
+.check-item.checked {
+  background: rgba(245,158,11,0.12);
+  border-color: rgba(245,158,11,0.4);
+}
+.checkbox {
+  width: 22px; height: 22px; border-radius: 6px;
+  border: 2px solid rgba(255,255,255,0.25); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; margin-top: 1px;
+  font-size: 13px;
+}
+.check-item.checked .checkbox {
+  background: var(--amber); border-color: var(--amber);
+}
+.check-text { font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.5; }
+.check-item.checked .check-text { color: rgba(255,255,255,0.9); }
+
+.checklist-progress {
+  margin-top: 20px; display: flex; align-items: center; gap: 16px;
+}
+.progress-bar {
+  flex: 1; height: 8px; background: rgba(255,255,255,0.08);
+  border-radius: 100px; overflow: hidden;
+}
+.progress-fill-bar {
+  height: 100%; background: var(--amber);
+  border-radius: 100px; transition: width 0.4s ease;
+  width: 0%;
+}
+.progress-label { font-size: 13px; color: rgba(255,255,255,0.5); white-space: nowrap; }
+.progress-label span { color: var(--amber); font-weight: 700; }
+
+/* ──── PHRASE BOX ──── */
+.phrase-section { padding: 48px 28px; }
+.phrase-inner { max-width: 860px; margin: 0 auto; }
+.phrase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+.phrase-card {
+  background: white; border-radius: 16px;
+  border: 1.5px solid var(--line); padding: 24px 22px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.phrase-context { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.phrase-quote {
+  font-family: 'Kanit', sans-serif;
+  font-size: 17px; font-weight: 700; color: var(--ink);
+  line-height: 1.4; margin-bottom: 10px;
+  border-left: 3px solid var(--amber);
+  padding-left: 14px;
+}
+.phrase-note { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ──── FOOTER BANNER ──── */
+.footer-banner {
+  background: linear-gradient(135deg, var(--amber-dark), var(--amber));
+  padding: 40px 28px; text-align: center;
+}
+.footer-inner { max-width: 860px; margin: 0 auto; }
+.footer-slogan {
+  font-family: 'Kanit', sans-serif;
+  font-size: clamp(22px,4vw,36px); font-weight: 900;
+  color: white; line-height: 1.2; margin-bottom: 12px;
+}
+.footer-sub { font-size: 15px; color: rgba(255,255,255,0.75); }
+.footer-period {
+  display: inline-block; margin-top: 16px;
+  background: rgba(0,0,0,0.15); color: white;
+  padding: 8px 20px; border-radius: 100px; font-size: 13px; font-weight: 600;
+}
+
+@media(max-width:640px){
+  .duties-grid { grid-template-columns: 1fr; }
+  .checklist-grid { grid-template-columns: 1fr 1fr; }
+  .phrase-grid { grid-template-columns: 1fr; }
+  .what-is-inner { grid-template-columns: 1fr; }
+  .crown-big { display: none; }
+}
+@media(max-width:400px){
+  .checklist-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- ════ HERO ════ -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">👑 โครงการพิเศษ 2569</div>
+    <h1 class="hero-title">Safety<br><span>Leader</span></h1>
+    <p class="hero-subtitle">คนต้นแบบด้านความปลอดภัยประจำพื้นที่<br>เพื่อนร่วมงานที่ทำให้ทุกคนทำงานกลับบ้านได้อย่างปลอดภัย</p>
+    <div class="hero-meta">
+      <div class="meta-pill">📅 <strong>1 มี.ค. – 31 ต.ค. 2569</strong></div>
+      <div class="meta-pill">🔄 สลับกันทุก <strong>2 สัปดาห์</strong></div>
+      <div class="meta-pill">👤 <strong>พนักงานทุกคน</strong> ได้เป็นด้วยกัน</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ WHAT IS ════ -->
+<div class="what-is">
+  <div class="what-is-inner">
+    <div class="crown-big">👑</div>
+    <div class="what-is-text">
+      <h2>Safety Leader คือใคร?</h2>
+      <p>
+        คือ<span class="what-is-highlight">เพื่อนร่วมงานคนหนึ่ง</span>ที่ผลัดกันทำหน้าที่ดูแลความปลอดภัยให้ทีม — ไม่ใช่ผู้ตรวจสอบ ไม่ใช่คนจับผิด แต่คือ<strong>คนที่ทำให้เห็นว่าทำงานปลอดภัยได้จริง</strong>ในทุกวันทำงาน
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ════ DUTIES ════ -->
+<div class="section-wrap">
+  <div class="sec-header">
+    <div class="sec-label">หน้าที่ทั้ง 8 ข้อ</div>
+    <div class="sec-title">ต้องทำอะไรบ้าง?<br><span>กดที่การ์ดเพื่อดูวิธีทำจริงๆ</span></div>
+    <div class="sec-rule"></div>
+  </div>
+
+  <div class="duties-grid">
+
+    <!-- 1 -->
+    <div class="duty-card c1" onclick="toggleCard(this)">
+      <div class="expand-arrow">▾</div>
+      <div class="duty-top">
+        <div class="duty-num">1</div>
+        <div class="duty-head">
+          <div class="duty-title">ทำให้เห็นเป็นตัวอย่าง</div>
+          <div class="duty-tagline">ใส่ PPE ทำตามกฎ ให้คนอื่นเห็นทุกวัน</div>
+        </div>
+        <div class="duty-emoji">🦺</div>
+      </div>
+      <div class="duty-detail">
+        <div class="detail-section-label green">ทำแบบนี้ได้เลย</div>
+        <ul class="do-list">
+          <li>ใส่หมวก ใส่แว่น ใส่รองเท้าเซฟตี้ ตั้งแต่ก้าวเข้าพื้นที่ — แม้จะแวะแป๊บเดียวก็ตาม</li>
+          <li>เดินตามทางที่กำหนด ไม่ตัดเข้าโซนงานโดยไม่ได้รับอนุญาต</li>
+          <li>ทำตามขั้นตอนที่กำหนดไว้ทุกครั้ง ไม่ลัดแม้จะรีบ</li>
+        </ul>
+        <div class="detail-section-label red">ระวังเรื่องนี้</div>
+        <ul class="dont-list">
+          <li>ถอด PPE เพราะร้อนหรือไม่สะดวก ตอนที่มีคนมองอยู่ — คนจะทำตาม</li>
+          <li>พูดว่า "ทำแบบนี้มาสิบปีแล้ว ไม่เห็นเป็นไร" — ประโยคนี้อันตรายมาก</li>
+        </ul>
+        <div class="scenario-box">
+          <div class="scenario-label">💬 บอกตัวเองแบบนี้ทุกเช้า</div>
+          <div class="scenario-text">"วันนี้มีคนมองฉันอยู่ ถ้าฉันทำถูก เขาจะทำตาม ถ้าฉันไม่ทำ เขาก็ไม่ทำ"</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="duty-card c2" onclick="toggleCard(this)">
+      <div class="expand-arrow">▾</div>
+      <div class="duty-top">
+        <div class="duty-num">2</div>
+        <div class="duty-head">
+          <div class="duty-title">เห็นอะไรเสี่ยง → บอกเลย</div>
+          <div class="duty-tagline">บอกด้วยความห่วงใย ไม่ใช่จับผิด</div>
+        </div>
+        <div class="duty-emoji">🗣️</div>
+      </div>
+      <div class="duty-detail">
+        <div class="detail-section-label green">พูดแบบไหนได้ผล</div>
+        <ul class="do-list">
+          <li>"เฮ้ พี่ ตรงนั้นลื่นนะ ระวังด้วยนะ" — แค่นี้พอ ไม่ต้องยาว</li>
+          <li>"ยังไม่ได้ใส่แว่นเหรอ? มาไปด้วยกันเลย" — ชวนแทนการสั่ง</li>
+          <li>"ตรงนี้มีสายไฟอยู่นะ ขอให้ระวังหน่อยได้ไหม" — บอกเหตุผลด้วย</li>
+        </ul>
+        <div class="detail-section-label red">อย่าทำแบบนี้</div>
+        <ul class="dont-list">
+          <li>ตะคอกหรือต่อว่าต่อหน้าคนอื่นหลายๆ คน — ทำให้อายและไม่อยากฟัง</li>
+          <li>เห็นแล้วนิ่งเฉย เพราะกลัวเพื่อนไม่พอใจ — ถ้าเกิดเรื่องจะเสียใจทีหลัง</li>
+        </ul>
+        <div class="scenario-box">
+          <div class="scenario-label">📍 ลองนึกแบบนี้</div>
+          <div class="scenario-text">ถ้าคนที่กำลังเสี่ยงอยู่นั้นเป็น <strong>พ่อแม่ หรือพี่น้องเรา</strong> — เราจะพูดหรือนิ่งเฉย?</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="duty-card c3" onclick="toggleCard(this)">
+      <div class="expand-arrow">▾</div>
+      <div class="duty-top">
+        <div class="duty-num">3</div>
+        <div class="duty-head">
+          <div class="duty-title">เจอสิ่งผิดปกติ → แจ้งทันที</div>
+          <div class="duty-tagline">แจ้งเพื่อแก้ไข ไม่ใช่เพื่อเอาผิดใคร</div>
+        </div>
+        <div class="duty-emoji">📋</div>
+      </div>
+      <div class="duty-detail">
+        <div class="detail-section-label green">แจ้งอะไรได้บ้าง</div>
+        <ul class="do-list">
+          <li>พื้นลื่น รั้วพัง ไฟมืด อุปกรณ์ชำรุด — อะไรก็ได้ที่รู้สึกว่าไม่โอเค</li>
+          <li>เพื่อนยกของหนักคนเดียว หรือทำงานในท่าที่เสี่ยงเจ็บหลัง</li>
+          <li>เกือบเกิดเรื่อง เช่น ของหล่นลงมาแต่ไม่โดนใคร — แจ้งด้วยนะ ไม่ใช่แค่โชคดี</li>
+        </ul>
+        <div class="detail-section-label green">แจ้งยังไง ง่ายมาก</div>
+        <ul class="do-list">
+          <li>ถ่ายรูปจุดที่เห็น 1 ใบ → เปิดแอป Safety → กด "แจ้งสิ่งผิดปกติ" → ส่ง</li>
+          <li>ใช้เวลาแค่ 2 นาที ทำได้เลยตรงนั้น ไม่ต้องรอกลับออฟฟิศ</li>
+        </ul>
+        <div class="scenario-box">
+          <div class="scenario-label">💡 เข้าใจให้ตรงกันนะ</div>
+          <div class="scenario-text">การแจ้ง = <strong>ช่วยแก้ปัญหา</strong> ไม่มีใครถูกลงโทษเพราะแจ้ง มีแต่ได้รับการขอบคุณ</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="duty-card c4" onclick="toggleCard(this)">
+      <div class="expand-arrow">▾</div>
+      <div class="duty-top">
+        <div class="duty-num">4</div>
+        <div class="duty-head">
+          <div class="duty-title">ถ้าเสี่ยงชีวิต → หยุดงานได้เลย</div>
+          <div class="duty-tagline">สิทธิ์นี้ทุกคนมี ใช้ได้ทันที ไม่ต้องขออนุญาต</div>
+        </div>
+        <div class="duty-emoji">🛑</div>
+      </div>
+      <div class="duty-detail">
+        <div class="detail-section-label green">หยุดเมื่อไหร่?</div>
+        <ul class="do-list">
+          <li>รู้สึกว่าถ้าทำต่อไปอาจมีคนบาดเจ็บหนัก — เชื่อความรู้สึกตัวเอง</li>
+          <li>อุปกรณ์ป้องกันไม่พร้อม แต่งานนั้นต้องใช้ — หยุดก่อนแล้วค่อยหาให้ครบ</li>
+          <li>มีช่างหรือแรงงานรับเหมาที่ยังไม่ผ่านการปฐมนิเทศพื้นที่ — อย่าให้ลงมือก่อน</li>
+        </ul>
+        <div class="detail-section-label green">พูดยังไงตอนหยุด?</div>
+        <ul class="do-list">
+          <li>"หยุดก่อนนะครับ มีบางอย่างที่อยากให้ดูก่อนนิดนึง" — นุ่มนวล ไม่ต้องแข็ง</li>
+          <li>"ขอรอหัวหน้ามาดูก่อนได้ไหม ตรงนี้ยังไม่แน่ใจเรื่องความปลอดภัย"</li>
+        </ul>
+        <div class="detail-section-label red">อย่ากลัวว่า</div>
+        <ul class="dont-list">
+          <li>งานจะช้า — ถ้าเกิดอุบัติเหตุ งานจะหยุดนานกว่านี้มาก</li>
+          <li>เพื่อนจะโกรธ — ตอนที่เขาปลอดภัย เขาจะขอบคุณเราเอง</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="duty-card c5" onclick="toggleCard(this)">
+      <div class="expand-arrow">▾</div>
+      <div class="duty-top">
+        <div class="duty-num">5</div>
+        <div class="duty-head">
+          <div class="duty-title">สร้างบรรยากาศ "กล้าพูดกัน"</div>
+          <div class="duty-tagline">ไม่โทษกัน ไม่หัวเราะ ใส่ใจกัน</div>
+        </div>
+        <div class="duty-emoji">🤝</div>
+      </div>
+      <div class="duty-detail">
+        <div class="detail-section-label green">ทำแบบนี้ได้เลยวันนี้</div>
+        <ul class="do-list">
+          <li>ถ้าเพื่อนบอกว่าเกือบเกิดเรื่อง → พูดว่า "โอ้โห ดีที่บอก ขอบคุณมากเลยนะ"</li>
+          <li>ถ้ามีคนทำผิด → ถามก่อนว่า "เกิดอะไรขึ้น?" แทนที่จะด่าทันที</li>
+          <li>เล่าเรื่องที่ตัวเองเคยเกือบพลาดให้ทีมฟัง — คนอื่นจะกล้าเล่าตาม</li>
+        </ul>
+        <div class="detail-section-label red">ระวังพฤติกรรมแบบนี้</div>
+        <ul class="dont-list">
+          <li>หัวเราะหรือพูดว่า "เรื่องแค่นี้ก็กลัวเหรอ?" — ทำให้คนไม่อยากพูดอีก</li>
+          <li>โทษคนที่รายงานว่า "ทำให้งานช้า" — แบบนี้คนจะเงียบต่อไปเรื่อยๆ</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="duty-card c6" onclick="toggleCard(this)">
+      <div class="expand-arrow">▾</div>
+      <div class="duty-top">
+        <div class="duty-num">6</div>
+        <div class="duty-head">
+          <div class="duty-title">พูดเรื่องความปลอดภัยทุกวัน</div>
+          <div class="duty-tagline">แค่ 5 นาทีก็พอ ไม่ต้องรออบรมใหญ่</div>
+        </div>
+        <div class="duty-emoji">📢</div>
+      </div>
+      <div class="duty-detail">
+        <div class="detail-section-label green">ทำง่ายๆ แบบนี้</div>
+        <ul class="do-list">
+          <li><strong>เช้าก่อนเริ่มงาน:</strong> "วันนี้มีอะไรที่ต้องระวังเป็นพิเศษบ้าง?" — ถามทีม 1 ข้อ</li>
+          <li><strong>ระหว่างวัน:</strong> เห็นใครทำดีก็ชมเลย "โอ้ ใส่หมวกสวยเลยนะ ดีมาก"</li>
+          <li><strong>ก่อนเลิกกะ:</strong> เล่าสิ่งที่เห็นหรือเกิดขึ้นวันนี้ 1 เรื่อง — แค่ 2 ประโยคก็พอ</li>
+        </ul>
+        <div class="scenario-box">
+          <div class="scenario-label">⏱️ ใช้เวลาเท่าไหร่?</div>
+          <div class="scenario-text">รวมทั้งวัน <strong>ไม่เกิน 5–10 นาที</strong> เท่ากับเวลาคุยกันตอนกินข้าว</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="duty-card c7" onclick="toggleCard(this)">
+      <div class="expand-arrow">▾</div>
+      <div class="duty-top">
+        <div class="duty-num">7</div>
+        <div class="duty-head">
+          <div class="duty-title">ช่างรับเหมา ก็ต้องปลอดภัยด้วย</div>
+          <div class="duty-tagline">คนนอกเข้ามาในพื้นที่เรา เราดูแลเขาได้</div>
+        </div>
+        <div class="duty-emoji">👷</div>
+      </div>
+      <div class="duty-detail">
+        <div class="detail-section-label green">เช็คก่อนให้เริ่มงาน 3 ข้อ</div>
+        <ul class="do-list">
+          <li>เขาผ่านการแนะนำความปลอดภัยของพื้นที่นี้แล้วหรือยัง?</li>
+          <li>PPE ครบไหม? หมวก รองเท้า ถุงมือ — ขึ้นอยู่กับงานที่จะทำ</li>
+          <li>มีใบอนุญาตทำงาน (ถ้างานนั้นต้องใช้) อยู่ในมือแล้วหรือเปล่า?</li>
+        </ul>
+        <div class="detail-section-label green">ถ้าเขาทำไม่ถูก บอกแบบนี้</div>
+        <ul class="do-list">
+          <li>"ที่นี่เรามีข้อกำหนดนะครับ ขอให้ทำตามด้วย ไม่งั้นทำงานไม่ได้"</li>
+          <li>ถ้าเขาไม่ยอมแก้ไข → โทรแจ้งหัวหน้าหรือฝ่าย Safety ทันที ไม่ต้องลังเล</li>
+        </ul>
+        <div class="detail-section-label red">อย่าปล่อยผ่าน</div>
+        <ul class="dont-list">
+          <li>"เขาเป็นคนนอก ไม่ใช่หน้าที่เรา" — ถ้าเกิดเรื่องในพื้นที่เรา เราก็มีส่วนรับผิดชอบ</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="duty-card c8" onclick="toggleCard(this)">
+      <div class="expand-arrow">▾</div>
+      <div class="duty-top">
+        <div class="duty-num">8</div>
+        <div class="duty-head">
+          <div class="duty-title">แจ้งฝ่าย Safety เมื่อแก้เองไม่ได้</div>
+          <div class="duty-tagline">ส่งข้อมูลให้ถูกคน เพื่อแก้ได้ไวขึ้น</div>
+        </div>
+        <div class="duty-emoji">🔗</div>
+      </div>
+      <div class="duty-detail">
+        <div class="detail-section-label green">เรื่องแบบไหนควรส่งต่อ</div>
+        <ul class="do-list">
+          <li>ปัญหาที่แก้เองไม่ได้ เช่น อุปกรณ์พัง ต้องใช้งบซ่อม — ส่งให้ฝ่าย Safety จัดการ</li>
+          <li>สิ่งที่เห็นซ้ำๆ หลายวัน แต่ยังไม่มีใครแก้ — รีบบอกก่อนจะสายเกินไป</li>
+          <li>ไอเดียของทีมที่อยากให้ลองทำ — ฝ่าย Safety ยินดีรับฟังเสมอ</li>
+        </ul>
+        <div class="detail-section-label green">ส่งยังไงได้บ้าง</div>
+        <ul class="do-list">
+          <li>ส่งรูปพร้อมข้อความสั้นๆ ใน Line กลุ่ม Safety — ง่ายและเร็วที่สุด</li>
+          <li>เดินไปคุยกับเจ้าหน้าที่ Safety ในพื้นที่โดยตรงก็ได้</li>
+        </ul>
+        <div class="scenario-box">
+          <div class="scenario-label">🌉 บทบาทของเรา</div>
+          <div class="scenario-text">เราคือ <strong>"ตัวกลาง"</strong> ระหว่างทีมกับฝ่าย Safety ข้อมูลจากเราช่วยให้แก้ปัญหาได้เร็วกว่ารอให้เขามาเจอเอง</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /duties-grid -->
+</div><!-- /section-wrap -->
+
+<!-- ════ DAILY CHECKLIST ════ -->
+<div class="checklist-section">
+  <div class="checklist-inner">
+    <div class="checklist-title">✅ เช็คตัวเองทุกวัน</div>
+    <div class="checklist-sub">วันนี้ทำครบไหม? กดติ๊กได้เลย</div>
+    <div class="checklist-grid" id="checklistGrid">
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <div class="check-text">🦺 ใส่ PPE ถูกต้องตั้งแต่เช้า ไม่รอให้ใครเตือน</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <div class="check-text">🗣️ คุยเรื่องความปลอดภัยกับทีมสักนิดก่อนเริ่มงาน</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <div class="check-text">👀 เดินดูพื้นที่ มองหาสิ่งผิดปกติ อย่างน้อย 1 รอบ</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <div class="check-text">📋 เจอสิ่งเสี่ยง → แจ้งทันที อย่ารอพรุ่งนี้</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <div class="check-text">👷 ดูแลช่างรับเหมาด้วย ให้เขาปลอดภัยเท่ากันกับเรา</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <div class="check-text">💬 ชมเพื่อนที่ทำดีสักคน — แค่ประโยคเดียวก็มีผล</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <div class="check-text">🔗 มีปัญหาแก้ไม่ได้เอง → ส่งต่อฝ่าย Safety แล้ว</div>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="checkbox"></div>
+        <div class="check-text">🌙 ก่อนเลิกกะ เล่าสิ่งที่เกิดขึ้นวันนี้ให้ทีมฟัง 1 เรื่อง</div>
+      </div>
+    </div>
+    <div class="checklist-progress">
+      <div class="progress-bar"><div class="progress-fill-bar" id="progressBar"></div></div>
+      <div class="progress-label">ทำแล้ว <span id="progressCount">0</span>/8</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ PHRASES ════ -->
+<div class="phrase-section">
+  <div class="phrase-inner">
+    <div class="sec-header" style="padding-top:0">
+      <div class="sec-label">ประโยคติดปาก</div>
+      <div class="sec-title">พูดแบบนี้<span>ได้ผลเลย</span></div>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="phrase-grid">
+      <div class="phrase-card">
+        <div class="phrase-context">🦺 เห็นเพื่อนไม่ใส่ PPE</div>
+        <div class="phrase-quote">"เฮ้ ใส่ด้วยกันเลยนะ เดี๋ยวไปพร้อมกัน"</div>
+        <div class="phrase-note">ชวนไปด้วยกันดีกว่าสั่ง — เพื่อนไม่รู้สึกถูกจับผิด และทำตามง่ายกว่ามาก</div>
+      </div>
+      <div class="phrase-card">
+        <div class="phrase-context">🛑 ต้องหยุดงานตรงหน้า</div>
+        <div class="phrase-quote">"เดี๋ยวก่อนนะ ขอดูก่อนนิดนึง ยังไม่แน่ใจเรื่องนี้"</div>
+        <div class="phrase-note">ไม่ต้องพูดมาก แค่หยุดก่อน แล้วค่อยอธิบาย — คนได้ยินแล้วจะหยุดเอง</div>
+      </div>
+      <div class="phrase-card">
+        <div class="phrase-context">🙏 เพื่อนบอกว่าเกือบเกิดเรื่อง</div>
+        <div class="phrase-quote">"โอ้โห ดีที่บอกเลยนะ ขอบคุณมากจริงๆ"</div>
+        <div class="phrase-note">แค่ขอบคุณสั้นๆ ก็ทำให้เขากล้าบอกครั้งต่อไป — อย่าเงียบหรือพยักหน้าแล้วเดินต่อ</div>
+      </div>
+      <div class="phrase-card">
+        <div class="phrase-context">👷 ช่างรับเหมายังไม่ใส่ PPE</div>
+        <div class="phrase-quote">"ที่นี่มีข้อกำหนดนะครับ ขอให้ใส่ก่อนนะ ไม่งั้นยังลงมือไม่ได้"</div>
+        <div class="phrase-note">อ้างกฎของพื้นที่ ไม่ใช่ความคิดส่วนตัว — เขาจะไม่รู้สึกว่าถูกเจาะจง</div>
+      </div>
+      <div class="phrase-card">
+        <div class="phrase-context">☀️ เริ่มคุยตอนเช้าก่อนลงมือ</div>
+        <div class="phrase-quote">"วันนี้มีอะไรที่ต้องระวังเป็นพิเศษบ้าง? ใครเห็นอะไรบ้าง?"</div>
+        <div class="phrase-note">ถามให้ทีมตอบ ดีกว่าพูดคนเดียว — คนมีส่วนร่วมแล้วจะจำได้นานกว่า</div>
+      </div>
+      <div class="phrase-card">
+        <div class="phrase-context">🌙 ก่อนเลิกกะ อยากเล่าเรื่องวันนี้</div>
+        <div class="phrase-quote">"เมื่อกี้เกือบเกิดเรื่องนึง ขอเล่าให้ฟังก่อนกลับได้ไหม"</div>
+        <div class="phrase-note">เรื่องจริงที่เพิ่งเกิด มีพลังกว่าการอบรมในห้องมาก — คนฟังแล้วจำ</div>
+      </div>
+      <div class="phrase-card">
+        <div class="phrase-context">💬 เห็นเพื่อนทำงานในท่าที่เสี่ยง</div>
+        <div class="phrase-quote">"พี่ ลองขยับหน่อยได้ไหม ดูแล้วเหนื่อยหลังแน่เลย"</div>
+        <div class="phrase-note">ห่วงใยร่างกายเขา ไม่ใช่จับผิด — เขาจะรับได้ง่ายกว่ามาก</div>
+      </div>
+      <div class="phrase-card">
+        <div class="phrase-context">⚡ เพื่อนทำดีอยากชม</div>
+        <div class="phrase-quote">"โอ้ ใส่ครบเลยนะวันนี้ เยี่ยมมากเลย"</div>
+        <div class="phrase-note">ชมตรงๆ สั้นๆ ได้ผลดีกว่าการพูดยาว — เขาจะทำแบบนี้ต่อไปเรื่อยๆ</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ FOOTER ════ -->
+<div class="footer-banner">
+  <div class="footer-inner">
+    <div class="footer-slogan">"ไม่ต้องรอให้ใครสั่ง<br>แค่ทำให้เห็น ก็เป็น Safety Leader แล้ว"</div>
+    <div class="footer-sub">ไม่โทษกัน · กล้าพูดกัน · ห่วงใยกัน · กลับบ้านปลอดภัยทุกคน</div>
+    <div class="footer-period">📅 โครงการ Safety Leader · 1 มีนาคม – 31 ตุลาคม 2569</div>
+  </div>
+</div>
+
+<script>
+function toggleCard(card){
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.duty-card.open').forEach(c=>c.classList.remove('open'));
+  if(!isOpen) card.classList.add('open');
+  if(!isOpen){
+    setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+  }
+}
+
+function toggleCheck(item){
+  item.classList.toggle('checked');
+  const box = item.querySelector('.checkbox');
+  box.textContent = item.classList.contains('checked') ? '✓' : '';
+  updateProgress();
+}
+
+function updateProgress(){
+  const total = document.querySelectorAll('.check-item').length;
+  const done = document.querySelectorAll('.check-item.checked').length;
+  document.getElementById('progressCount').textContent = done;
+  document.getElementById('progressBar').style.width = (done/total*100)+'%';
+}
+</script>
+</body>
+</html>
